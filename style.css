@@ -1,0 +1,156 @@
+:root {
+  --h1-text: 3rem;
+  --h3-text: 1.7rem;
+  --p-text: 1.5rem;
+  --font-weight-sm: 200;
+  --font-weight-md: 600;
+  --margin-sm: 1rem;
+  --margin-md: 6rem;
+  --padding-sm: 1rem;
+  --padding-md: 2rem;
+  --padding-l: 3rem;
+  --padding-xl: 8rem;
+  --card1-border-color: hsl(180, 62%, 55%);
+  --card2-border-color: hsl(0, 78%, 62%);
+  --card3-border-color: hsl(212, 86%, 64%);
+  --card4-border-color: hsl(34, 97%, 64%);
+  --color-white: hsl(0, 0%, 100%);
+  --body-bg-color: hsl(0, 0%, 96%);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  background-color: hsl(0, 0%, 96%);
+  padding: var(--padding-xl);
+  font-family: "Poppins", sans-serif;
+}
+
+h1 {
+  font-size: var(--h1-text);
+}
+
+h3 {
+  font-size: var(--h3-text);
+}
+
+p {
+  font-size: var(--p-text);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+header {
+  text-align: center;
+  margin-bottom: var(--margin-md);
+  width: 35%;
+}
+
+.header-heading {
+  font-weight: var(--font-weight-sm);
+  margin-bottom: var(--margin-sm);
+}
+
+.header-second-heading {
+  margin-bottom: var(--margin-sm);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-areas:
+    ".  card2  ."
+    "card1 card2 card3"
+    "card1 card4 card3"
+    ".  card4  .";
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3rem;
+  width: 90%;
+  max-width: 1200rem;
+  margin: 0 auto;
+  padding: var(--padding-sm);
+}
+
+.first {
+  grid-area: card1;
+  border-top: 0.5rem solid var(--card1-border-color);
+}
+
+.second {
+  grid-area: card2;
+  border-top: 0.5rem solid var(--card2-border-color);
+}
+
+.third {
+  grid-area: card3;
+  border-top: 0.5rem solid var(--card3-border-color);
+}
+
+.fourth {
+  grid-area: card4;
+  border-top: 0.5rem solid var(--card4-border-color);
+}
+
+.card {
+  padding: var(--padding-l);
+  background-color: var(--color-white);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.card-text-container {
+  margin-bottom: var(--margin-md);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: var(--padding-md);
+  }
+
+  .card-grid {
+    grid-template-areas:
+      "card1"
+      "card2"
+      "card3"
+      "card4";
+
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    width: 85%;
+  }
+
+  .header-heading {
+    font-weight: var(--font-weight-sm);
+  }
+
+  .header-second-heading {
+    font-weight: var(--font-weight-md);
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  p {
+    font-size: 1.4rem;
+  }
+}
